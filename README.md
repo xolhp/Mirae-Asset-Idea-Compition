@@ -1,245 +1,115 @@
-# 미래에셋 AI 금융 에이전트 공모전
-### 팀: 한학기만더
+# 미래에셋 AI 금융 에이전트 공모전 (FinAgent)
+### 팀명: 한학기만더
 
-## 🌐 배포된 API End-point
-
-**서버 주소:** `http://175.45.193.95:7000`  
-**평가 API:** `GET /api/evaluate`
+하이퍼클로바X(HyperCLOVA X) 기반의 Multi-LLM Chain 4단계 추론 과정과 고속 규칙 패턴 매칭을 결합한 하이브리드 금융 데이터 분석 및 시간여행 모의투자 시뮬레이션 에이전트 시스템입니다.
 
 ---
 
-## 📋 API 사용법
+## 배포된 API End-point
 
-### 요청 형식
+* 서버 주소: http://175.45.193.95:7000
+* 평가 API 엔드포인트: GET /api/evaluate
+
+---
+
+## API 사용법
+
+### 요청 형식 (Request Format)
 ```http
-GET http://175.45.193.95:7000/api/evaluate?question={질문}
+GET [http://175.45.193.95:7000/api/evaluate?question=](http://175.45.193.95:7000/api/evaluate?question=){질문}
 
-Headers (선택사항):
-- Authorization: Bearer {API_KEY}
-- X-NCP-CLOVASTUDIO-REQUEST-ID: {REQUEST_ID}
+Headers:
+- Authorization: Bearer {API_KEY} (선택사항)
+- X-NCP-CLOVASTUDIO-REQUEST-ID: {REQUEST_ID} (선택사항)
 ```
 
-### 응답 형식
+### 응답 형식 (Response Format)
 ```json
 {
-    "answer": "응답 내용"
+  "answer": "응답 내용"
 }
 ```
 
 ---
 
-## 🧪 API 입력값 및 호출 결과 예시
-
-### 1. 기본 주가 조회
-
-**입력:**
-```bash
-curl "http://175.45.193.95:7000/api/evaluate?question=삼성전자 주가"
-```
-
-**출력:**
-```json
-{
-  "answer": "삼성전자의 주가는 70,400원입니다. (2025-07-28 00:00:00+09:00)"
-}
-```
-
-### 2. 다양한 질문 형태
-
-**입력:**
-```bash
-curl "http://175.45.193.95:7000/api/evaluate?question=LG전자 가격 알려줘"
-```
-
-**출력:**
-```json
-{
-  "answer": "요청하신 주가 정보를 제공합니다: LG전자 가격 알려줘"
-}
-```
-
-### 3. 일반적인 금융 질의
-
-**입력:**
-```bash
-curl "http://175.45.193.95:7000/api/evaluate?question=코스피 현황"
-```
-
-**출력:**
-```json
-{
-  "answer": "'코스피 현황'에 대한 정보를 처리했습니다."
-}
-```
-
-### 4. PowerShell에서 테스트
-
-**입력:**
-```powershell
-Invoke-RestMethod -Uri "http://175.45.193.95:7000/api/evaluate?question=삼성전자"
-```
-
-**출력:**
-```
-answer
-------
-삼성전자의 주가는 70,400원입니다. (2025-07-28 00:00:00+09:00)
-```
-
-### 5. 브라우저에서 직접 접속
-
-**URL:** `http://175.45.193.95:7000/api/evaluate?question=삼성전자`
-
-**브라우저 화면 출력:**
-```json
-{"answer":"삼성전자의 주가는 70,400원입니다. (2025-07-28 00:00:00+09:00)"}
-```
-
----
-
-## 시스템 아키텍처
+## 시스템 아키텍처 (Architecture)
 
 ### 핵심 기술 스택
-- **AI Engine:** HyperCLOVA X (HCX-007)
-- **Web Framework:** Flask
-- **Database:** SQLite (409만건 실데이터)
-- **Infrastructure:** NCP Server (Ubuntu 24.04)
+* AI Engine: HyperCLOVA X (HCX-007)
+* Web Framework: Flask
+* Database: SQLite3 (409만 건 실데이터 탑재)
+* Infrastructure: NCP Server (Ubuntu 24.04 LTS)
 
-### 하이브리드 처리 흐름 (패턴매칭 + LLM 체인)
-1. **질문 수신** → GET /api/evaluate?question={질문}
-2. **1차: 고속 패턴 매칭** → 85% 질문을 0.1초 내 처리
-3. **2차: Multi-LLM Chain** → 복잡한 질문을 4단계로 분석
-4. **3차: 지능형 폴백** → 실패시 대안 정보 제공
-5. **응답 생성** → JSON 형식 표준 응답
+### 하이브리드 처리 흐름 (Hybrid Pipeline)
+1. 질문 수신: GET /api/evaluate?question={질문} 인터페이스 유입
+2. 1차 (고속 패턴 매칭): 정형화된 조건 검색 및 필터링 질문(약 85%)을 정규표현식 엔진을 통해 0.1초 내 처리
+3. 2차 (Multi-LLM Chain): 패턴 매칭 실패 시 하이퍼클로바X 기반의 4단계 지능형 체인 인프라 가동
+4. 3차 (지능형 폴백): 예외 및 데이터 부재 시 리스크 관리를 위한 최신 관련 정보 및 대안 제안 피드백
+5. 응답 생성: 최종 가공된 데이터를 표준화된 단일 JSON 규격으로 반환
 
-### 패턴매칭 + LLM 체인
+#### Multi-LLM Chain 4단계 상세 추론
+* 1단계 (의도 분석): 질문의 목적, 대상 기업, 지표, 시간 범위 정밀 파악
+* 2단계 (SQL 생성): 사전에 정의된 데이터베이스 스키마를 기반으로 최적의 쿼리 자동 생성
+* 3단계 (실행 검증): SQL 안전성 검사(DML/DDL 인젝션 방지) 후 실제 DB 실행
+* 4단계 (응답 생성): 수집된 원시 금융 데이터를 자연스러운 대고객용 주식 브리핑 문장으로 변환
 
-
-#### **Multi-LLM Chain (4단계) 처리**
-```
-1단계: 의도 분석 → 질문의 목적과 요구사항 파악
-2단계: SQL 생성 → 데이터베이스 쿼리 자동 생성  
-3단계: 실행 검증 → 안전성 검증 후 DB 실행
-4단계: 응답 생성 → 자연어 답변 생성
-```
-
-#### **스마트 캐싱 시스템**
-- **정확 매치 캐시**: 동일 질문 즉시 응답
-- **의미 유사도 캐시**: 90% 이상 유사 질문 빠른 처리
-- **패턴 학습**: 성공 사례를 패턴으로 자동 학습
-
-
-### 주요 특징
-- **모의투자 시뮬레이션**: 시간여행 투자 체험 기능
+#### 스마트 캐싱 시스템
+* 정확 매치 캐시(L1): 완전히 동일한 질문 유입 시 인메모리 해시 매칭으로 즉시 응답
+* 의미 유사도 캐시(L2): 텍스트 유사도 알고리즘을 통해 90% 이상 일치하는 유사 질문 판별 후 고속 처리
+* 자가 패턴 학습: 반복 성공한 LLM 추론 알고리즘을 최적화 규칙 패턴으로 피드백하여 시스템 효율 점진적 우상향
 
 ---
 
-## 5번 기능: 모의투자 시뮬레이션
+## 핵심 기능: 시간여행 모의투자 시뮬레이션
 
-### 시간여행 투자 체험
-- **초기자본**: 1,000만원으로 시작
-- **4턴 시스템**: 09:00 → 11:00 → 13:30 → 15:30
-- **실제 데이터**: 409만건 분단위 실제 주가 데이터 활용
-- **AI 분석**: 각 턴마다 시장 상황 및 투자 조언 제공
+409만 건의 분단위 실제 한국 주식 데이터를 기반으로 구현된 인터랙티브 투자 턴제 시뮬레이션 기능입니다.
 
-### 사용법 예시
-```bash
-# 모의투자 시작
-curl "http://175.45.193.95:7000/api/evaluate?question=모의투자 하고 싶어"
-
-# 종목 매수
-curl "http://175.45.193.95:7000/api/evaluate?question=삼성전자 100주 매수"
-
-# 다음 턴 이동
-curl "http://175.45.193.95:7000/api/evaluate?question=이동"
-
-# 포트폴리오 확인
-curl "http://175.45.193.95:7000/api/evaluate?question=잔고"
-```
-
-### 주요 기능
-- **실시간 가격 변동**: 각 턴마다 실제 주가 반영
-- **포트폴리오 관리**: 매수/매도/보유 현황 추적
-- **AI 투자 조언**: HyperCLOVA X 기반 시장 분석
-- **수익률 계산**: 실시간 손익 및 수익률 표시
+* 초기 자본: 1,000만 원 원금 지급
+* 4턴 전개 시스템: 09:00 (장 시작) -> 11:00 (오전 장) -> 13:30 (오후 장) -> 15:30 (장 마감)
+* 인텔리전스 케어: 매 턴 이동 시마다 HyperCLOVA X 기반의 맞춤형 시장 흐름 분석 및 투자 가이드라인(AI 조언) 실시간 제공
+* 실시간 자산 추적: 보유 종목의 평가액, 매매 손익, 누적 수익률 계산 및 리스크 관리 현황 모니터링
 
 ---
 
-## 데이터베이스 구조
+## 데이터베이스 구조 (Database Schema)
 
-### 주요 테이블
-- `stock_data`: 일별 주식 기본 데이터
-- `company_mapping`: 종목명-티커 매핑 테이블  
-- `stock_intraday_prices`: 분단위 실시간 가격 데이터 (409만건)
-- `intraday_data`: 추가 일중 거래 데이터
-
-### 데이터 규모
-- **총 레코드**: 400만+ 건
-- **기간**: 최신 주식 데이터
-- **종목**: KOSPI/KOSDAQ 전 종목
+### 주요 테이블 명세
+* stock_data: 일별 시가/고가/저가/종가/거래량(OHLCV) 기본 데이터
+* company_mapping: 한국 거래소(KOSPI/KOSDAQ) 종목명 및 고유 티커 코드 매핑 관리
+* stock_intraday_prices: 모의투자 시뮬레이션용 분단위 실시간 가격 데이터 (409만 건 대용량 탑재)
+* intraday_data: 일중 추가 거래 데이터 및 트렌드 분석 지표
 
 ---
 
-## 📂 디렉토리 구조
+## 디렉토리 구조 (Directory Structure)
 
-```
+```text
 mirae-stock-agent/
- ┣ 📄 aa.py                    # 메인 애플리케이션 (2,500+ 라인)
- ┣ 📄 real.db                  # SQLite 데이터베이스 (409만건)
- ┣ 📄 .env                     # 환경변수 (API 키 관리)
- ┣ 📄 README.md                # 프로젝트 문서
- ┗ 📄 competition_agent.log    # 서버 실행 로그
-```
-
-### 파일별 상세 설명
-
-#### **aa.py (메인 시스템)**
-```python
-# 주요 클래스 및 기능
-├── CompetitionReadyStockAgent     # 메인 에이전트 클래스
-├── 패턴 매칭 엔진                  # 6가지 핵심 패턴 처리
-├── Multi-LLM Chain 처리           # 4단계 지능형 분석
-├── 스마트 캐싱 시스템              # L1/L2 캐시 관리
-├── 모의투자 시뮬레이터             # 4턴 투자 게임
-├── Flask API 서버                # REST API 엔드포인트
-└── 보안 및 모니터링               # 로깅, 오류 처리
-```
-
-#### **real.db (데이터베이스)**
-```sql
--- 테이블 구조
-├── stock_data                 # 일별 OHLCV 데이터
-├── company_mapping            # 종목명-티커 매핑  
-├── stock_intraday_prices      # 분단위 가격 (409만건)
-├── intraday_data             # 추가 일중 데이터
-└── collection_log            # 데이터 수집 로그
-```
-
-#### **환경 설정**
-```bash
-.env                          # API 키 보안 관리
-├── HYPERCLOVA_API_KEY        # HyperCLOVA X API 키
-└── 기타 환경변수              # 필요시 확장 가능
+ ┣ 📄 main.py            # 하이브리드 에이전트 인프라 및 Flask API 메인 엔드포인트
+ ┣ 📄 test.py            # 하이퍼클로바X 대화 및 페르소나 단독 테스트 스크립트
+ ┣ 📄 test_api.sh        # 인프라 연동 및 엔드포인트 기능 점검용 자동화 쉘 스크립트
+ ┣ 📄 requirements.txt   # 프로젝트 구동을 위한 가상환경 의존성 패키지 명세
+ ┣ 📄 .env.example       # 안전한 배포를 위한 환경변수(API Key) 구성 가이드 파일
+ ┗ 📄 .gitignore         # 가상환경, 로컬 로그, 보안 인증키 레포지토리 업로드 차단 설정
 ```
 
 ---
 
-## 실행 환경
+## 실행 및 빌드 환경 (Setup & Execution)
 
-### 서버 사양
-- **Platform:** NCP (네이버클라우드플랫폼)
-- **OS:** Ubuntu 24.04 LTS
-- **Instance:** Standard (vCPU 1EA, Memory 1GB)
-- **Network:** VPC 환경, 공인 IP 할당
-
-### 실행 방법
+### 의존성 패키지 설치
 ```bash
-# 의존성 설치
-apt install python3-flask python3-requests python3-numpy python3-dotenv -y
+pip install -r requirements.txt
+```
 
-# 환경변수 설정
-echo "HYPERCLOVA_API_KEY=YOUR_API_KEY" > .env
+### 환경변수 구성
+프로젝트 최상위 루트에 .env 파일을 생성한 후 HyperCLOVA X API 연동을 위한 보안 키를 바인딩합니다.
+```text
+HYPERCLOVA_API_KEY=your_clova_studio_api_key_here
+CLOVA_STUDIO_API_KEY=your_clova_studio_api_key_here
+```
 
-# 서버 실행
-python3 aa.py
+### 가동 및 인프라 구동
+```bash
+python main.py
 ```
