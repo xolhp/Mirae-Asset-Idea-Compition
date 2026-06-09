@@ -1,0 +1,14 @@
+# Environments
+.env
+.venv/
+clova_env/
+linux_env/
+myenv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.claude/
