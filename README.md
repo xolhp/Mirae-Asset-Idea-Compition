@@ -7,8 +7,8 @@
 
 ## 배포된 API End-point
 
-* 서버 주소: http://175.45.193.95:7000
-* 평가 API 엔드포인트: GET /api/evaluate
+* 서버 주소: http://175.45.~.~:~~~
+* 평가 API 엔드포인트: GET /api/~~~~
 
 ---
 
@@ -16,7 +16,7 @@
 
 ### 요청 형식 (Request Format)
 ```http
-GET [http://175.45.193.95:7000/api/evaluate?question=](http://175.45.193.95:7000/api/evaluate?question=){질문}
+GET [http://175.45.193.95:7000/api/evaluate?question=](http://1~.~.1~3.9~:7~~0₩0/api/evaluate?question=){질문}
 
 Headers:
 - Authorization: Bearer {API_KEY} (선택사항)
